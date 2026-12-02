@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Selected films, reels, websites and AI tools by Morgan Elder.">
+<meta property="og:title" content="Morgan Elder Portfolio">
+<meta property="og:image" content="media/unify.jpg">
+<title>Morgan Elder Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an editor's contact sheet. Slate-paper ground, wide black grotesque
+   headings, every piece labelled like a clip in a bin (client, format, runtime). */
+:root{
+  color-scheme: light;
+  --paper:#e6eaed;      /* cool slate paper */
+  --sheet:#f4f6f7;      /* lighter panel */
+  --ink:#0f1820;        /* blue-black */
+  --soft:#4a5661;       /* secondary text */
+  --rule:#b9c2c9;
+  --rec:#e2371c;        /* record-light red */
+  --bay:#0f1820;        /* dark band for film */
+  --bay-fg:#e6eaed;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.55;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-stretch:118%;font-weight:850;line-height:.98;letter-spacing:-.015em;margin:0;text-wrap:balance}
+p{margin:0}
+.hero>*,.film>*,.client>*,.agent>*,.site>*,.how>*{min-width:0}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rec);outline-offset:3px}
+
+/* top */
+.top{padding-block:1.4rem 0}
+.bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:.7rem}
+.bar .rec::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--rec);margin-right:.5em}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:2.5rem;align-items:end;padding-block:3.2rem 3rem}
+.hero h1{font-size:clamp(2.7rem,7.4vw,6.2rem)}
+.hero h1 em{font-style:normal;color:var(--rec)}
+.hero .lede{font-size:1.2rem;max-width:34em;color:var(--ink)}
+.hero .lede + .lede{margin-top:.9rem;color:var(--soft);font-size:1.05rem}
+.index{display:flex;gap:.5rem 1.4rem;flex-wrap:wrap;margin-top:1.6rem}
+.index a{text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:.1rem}
+.index a:hover{color:var(--rec);border-color:var(--rec)}
+
+/* sections */
+section{padding-block:3.6rem}
+.head{display:grid;grid-template-columns:auto 1fr;gap:.4rem 2rem;align-items:baseline;border-top:2px solid var(--ink);padding-top:.9rem;margin-bottom:2rem}
+.head h2{font-size:clamp(1.9rem,4.2vw,3.2rem)}
+.head p{color:var(--soft);max-width:40em;justify-self:end}
+.bay{background:var(--bay);color:var(--bay-fg)}
+.bay .head{border-color:var(--bay-fg)}
+.bay .head p,.bay .note{color:#a9b5be}
+
+/* clip = one piece of work */
+.clip{position:relative;background:#000;overflow:hidden;display:block;width:100%;max-width:100%;border:0;padding:0;cursor:pointer}
+.clip.wide{aspect-ratio:16/9}
+.clip.tall{aspect-ratio:9/16}
+.clip img,.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.clip .play{position:absolute;left:.8rem;bottom:.8rem;display:flex;align-items:center;gap:.55rem;background:var(--rec);color:#fff;padding:.5rem .8rem .5rem .7rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;transition:transform .15s}
+.clip .play::before{content:"";border-left:.7em solid #fff;border-block:.42em solid transparent}
+.clip:hover .play{transform:translateY(-2px)}
+video.clip{cursor:default;object-fit:contain;height:auto}
+
+.film{display:grid;grid-template-columns:1.6fr 1fr;gap:2rem;align-items:start;padding-block:1.6rem;border-top:1px solid #33414c}
+.film:first-of-type{border-top:0;padding-top:0}
+.film h3{font-size:clamp(1.5rem,2.6vw,2.1rem);margin:.5rem 0 .8rem}
+.film .what{font-size:1.05rem}
+.tags{list-style:none;padding:0;margin:1.1rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem}
+.tags li{border:1px solid currentColor;padding:.18rem .5rem;opacity:.8}
+.meta{display:flex;gap:1rem;flex-wrap:wrap;color:var(--rec)}
+.bay .meta{color:#ff7a62}
+
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.strip.six{grid-template-columns:repeat(6,1fr)}
+.strip figure{margin:0;min-width:0}
+.strip figcaption{margin-top:.55rem;font-family:var(--display);font-stretch:105%;font-weight:650;font-size:.95rem;line-height:1.2}
+.strip figcaption span{display:block;font-family:var(--mono);font-weight:400;font-size:.68rem;letter-spacing:.08em;color:var(--soft);margin-top:.2rem}
+.client{display:grid;grid-template-columns:1fr 2.4fr;gap:2rem;margin-bottom:1.6rem;align-items:end}
+.client h3{font-size:1.7rem}
+.client p{color:var(--soft);max-width:38em}
+.block + .block{margin-top:3.4rem}
+
+.sites{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+.site{margin:0;min-width:0}
+.site img{display:block;width:100%;border:1px solid var(--rule);background:var(--sheet)}
+.site.big{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.site figcaption{margin-top:.7rem}
+.site h3{font-size:1.25rem;margin-bottom:.35rem}
+.site p{color:var(--soft);font-size:1rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+
+.agent{display:grid;grid-template-columns:1fr 1.15fr;gap:2.4rem;align-items:start}
+.agent img{display:block;width:100%;border:1px solid var(--rule)}
+.agent h3{font-size:1.5rem;margin-bottom:.7rem}
+.agent p + p{margin-top:.8rem}
+
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.how h3{font-size:1.2rem;margin-bottom:.5rem}
+.how p{color:var(--soft)}
+.close{padding-block:3.5rem 4.5rem}
+.close h2{font-size:clamp(2rem,5vw,3.8rem);max-width:16em}
+.close p{margin-top:1.2rem;max-width:36em;font-size:1.15rem}
+
+@media (max-width:860px){
+  .hero,.film,.client,.agent,.site.big,.head{grid-template-columns:1fr}
+  .head p{justify-self:start}
+  .strip,.strip.six{grid-template-columns:repeat(2,1fr)}
+  .sites,.how{grid-template-columns:1fr}
+  .hero{padding-block:2.2rem 2rem;gap:1.4rem}
+  section{padding-block:2.6rem}
+}
+@media (prefers-reduced-motion:reduce){.clip .play{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div class="bar mono"><span class="rec">Morgan Elder</span><span>Selected work, 2026</span><span>818 210 1118 · <span style="text-transform:none">melder6767@gmail.com</span></span></div>
+  <div class="hero">
+    <h1>I find the story, then I <em>build</em> it.</h1>
+    <div>
+      <p class="lede">I'm a storyteller who works in video, social and web. Over the past year I've made brand films, pitch videos, Instagram reels and websites for nonprofits and small businesses, most of them start to finish on my own.</p>
+      <p class="lede">I use AI tools to move fast, on voiceover, motion graphics, research and code. The story and the edit decisions are mine.</p>
+      <nav class="index mono" aria-label="Sections"><a href="#films">Films</a><a href="#reels">Reels</a><a href="#web">Websites</a><a href="#ai">AI tools</a></nav>
+    </div>
+  </div>
+</div></header>
+
+<section class="bay" id="films"><div class="wrap">
+  <div class="head"><h2>Films</h2><p>Three short films where the job was the same: take something complicated and make a stranger care in under two minutes.</p></div>
+
+  <article class="film">
+    <button class="clip wide" data-src="media/unify.mp4" aria-label="Play Unify pitch film"><img src="media/unify.jpg" alt="Frame from the Unify pitch film"><span class="play">Play 1:25</span></button>
+    <div>
+      <div class="meta mono"><span>Unify</span><span>Pitch film</span><span>1:25</span></div>
+      <h3>A software pitch that opens on a park bench, not a product.</h3>
+      <p class="what">Unify builds custom software for nonprofits. For a judged pitch at the Gloo Hackathon, I wrote the script, built the motion graphics and the product demo, and cut the film. It went through more than a hundred versions before the final.</p>
+      <ul class="tags mono"><li>Script</li><li>Edit</li><li>Motion design</li><li>Sound mix</li></ul>
+    </div>
+  </article>
+
+  <article class="film">
+    <button class="clip wide" data-src="media/fosterly.mp4" aria-label="Play Fosterly demo film"><img src="media/fosterly.jpg" alt="Frame from the Fosterly demo film showing the app on a phone"><span class="play">Play 1:49</span></button>
+    <div>
+      <div class="meta mono"><span>Fosterly</span><span>Product story</span><span>1:49</span></div>
+      <h3>An app demo that starts with why it has to exist.</h3>
+      <p class="what">Fosterly is an app concept for young people aging out of foster care. The film leads with the problem and one hard number, then walks through the app screen by screen on a single phone, with nothing else on screen to compete with it.</p>
+      <ul class="tags mono"><li>Concept</li><li>App design</li><li>Animation</li><li>Edit</li></ul>
+    </div>
+  </article>
+
+  <article class="film">
+    <button class="clip wide" data-src="media/hmg.mp4" aria-label="Play Hope Media Group brand film"><img src="media/hmg.jpg" alt="Frame from the Hope Media Group film"><span class="play">Play 1:23</span></button>
+    <div>
+      <div class="meta mono"><span>Hope Media Group</span><span>Brand film</span><span>1:23</span></div>
+      <h3>"The Signal," a brand film from radio to reels.</h3>
+      <p class="what">A brand film for a media ministry, tracing one message from an old radio dial to a phone screen. I adapted the script, recorded the voiceover, sourced the footage and built the graphics in their brand colors.</p>
+      <ul class="tags mono"><li>Script adaptation</li><li>Voiceover</li><li>Edit</li><li>Brand graphics</li></ul>
+    </div>
+  </article>
+</div></section>
+
+<section id="reels"><div class="wrap">
+  <div class="head"><h2>Reels</h2><p>Short vertical video for Instagram. Each series has its own look, so a post is recognizable before anyone reads the handle.</p></div>
+
+  <div class="block">
+    <div class="client">
+      <h3>Serve Source</h3>
+      <p>A disaster-relief network that connects churches and nonprofits. For Giving Tuesday I cut a seven-reel series from interviews and field footage, with word-by-word captions and one consistent frame for the whole feed.</p>
+    </div>
+    <div class="strip">
+      <figure><button class="clip tall" data-src="media/ss-why.mp4" aria-label="Play reel: Why we built it"><img src="media/ss-why.jpg" alt=""><span class="play">0:17</span></button><figcaption>Why we built it<span>FOUNDER STORY</span></figcaption></figure>
+      <figure><button class="clip tall" data-src="media/ss-dispatch.mp4" aria-label="Play reel: How a dispatch works"><img src="media/ss-dispatch.jpg" alt=""><span class="play">0:23</span></button><figcaption>How a dispatch works<span>EXPLAINER</span></figcaption></figure>
+      <figure><button class="clip tall" data-src="media/ss-partner.mp4" aria-label="Play reel: A partner's story"><img src="media/ss-partner.jpg" alt=""><span class="play">0:29</span></button><figcaption>A partner's story<span>TESTIMONIAL</span></figcaption></figure>
+      <figure><button class="clip tall" data-src="media/ss-ask.mp4" aria-label="Play reel: The Giving Tuesday ask"><img src="media/ss-ask.jpg" alt=""><span class="play">0:26</span></button><figcaption>The Giving Tuesday ask<span>CAMPAIGN</span></figcaption></figure>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="client">
+      <h3>Tektones</h3>
+      <p>Bible-story building sets. I lead the team working on the Nativity launch and make the social content: product reels shot on camera and graded, quick games for the feed, and a Black Friday buy-one-give-one push.</p>
+    </div>
+    <div class="strip six">
+      <figure><button class="clip tall" data-src="media/tk-nativity.mp4" aria-label="Play reel: The Nativity set"><img src="media/tk-nativity.jpg" alt=""><span class="play">Play</span></button><figcaption>The Nativity set<span>PRODUCT</span></figcaption></figure>
+      <figure><button class="clip tall" data-src="media/tk-jonah.mp4" aria-label="Play reel: Jonah and the whale"><img src="media/tk-jonah.jpg" alt=""><span class="play">Play</span></button><figcaption>Jonah and the whale<span>PRODUCT</span></figcaption></figure>
+      <figure><button class="clip tall" data-src="media/tk-intern.mp4" aria-label="Play reel: Day in the life of an intern"><img src="media/tk-intern.jpg" alt=""><span class="play">0:21</span></button><figcaption>The intern's cold calls<span>BEHIND THE SCENES</span></figcaption></figure>
+      <figure><button class="clip tall" data-src="media/tk-emoji.mp4" aria-label="Play reel: Guess the Bible story"><img src="media/tk-emoji.jpg" alt=""><span class="play">0:15</span></button><figcaption>Guess the story in emojis<span>ENGAGEMENT</span></figcaption></figure>
+      <figure><button class="clip tall" data-src="media/tk-sheep.mp4" aria-label="Play reel: The Lost Sheep build"><img src="media/tk-sheep.jpg" alt=""><span class="play">0:14</span></button><figcaption>The Lost Sheep build<span>ASMR BUILD</span></figcaption></figure>
+      <figure><button class="clip tall" data-src="media/tk-bogo.mp4" aria-label="Play reel: Buy one, give one"><img src="media/tk-bogo.jpg" alt=""><span class="play">0:12</span></button><figcaption>Buy one, give one<span>BLACK FRIDAY</span></figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section id="web" style="background:var(--sheet)"><div class="wrap">
+  <div class="head"><h2>Websites</h2><p>Sites I designed and built. A website is the same job as a film: decide what one thing a visitor should understand, then cut everything that gets in the way.</p></div>
+  <div class="sites">
+    <figure class="site big">
+      <div class="pair"><img src="media/web-ss.jpg" alt="Serve Source home page redesign"><img src="media/web-ss-disaster.jpg" alt="Serve Source disaster detail page redesign"></div>
+      <figcaption><span class="mono" style="color:var(--rec)">Serve Source · Website refresh</span>
+        <h3 style="margin-top:.5rem">Same bones, new wrapping.</h3>
+        <p>Serve Source's platform works. It just looked dated. I restyled six pages in their own navy and orange, kept every feature and every word of copy where it was, and handed over a before-and-after booklet the owner could flip through.</p></figcaption>
+    </figure>
+    <figure class="site"><img src="media/web-eden.jpg" alt="Eden Earth online store home page"><figcaption><span class="mono" style="color:var(--rec)">Eden Earth · Live store</span><h3 style="margin-top:.5rem">A shop the owner can run herself.</h3><p>A custom Shopify theme, live at edenearth.shop. Built so she can change products and pages without calling me.</p></figcaption></figure>
+    <figure class="site"><div class="pair"><img src="media/web-finch.jpg" alt="Finch landscape design site"><img src="media/web-kings.jpg" alt="King's pest control site"></div><figcaption><span class="mono" style="color:var(--rec)">Texas service businesses · Site designs</span><h3 style="margin-top:.5rem">Built for the phone call.</h3><p>Site designs for local service companies, a landscape builder and a pest control company among them. Real project photos up top, the phone number never more than a thumb away.</p></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="ai"><div class="wrap">
+  <div class="head"><h2>AI tools</h2><p>Where AI earns its keep is the slow work behind the story.</p></div>
+  <div class="agent">
+    <div>
+      <span class="mono" style="color:var(--rec)">Serve Source · Disaster research agent</span>
+      <h3 style="margin-top:.6rem">A research assistant for the first hours after a storm.</h3>
+      <p>When a disaster hits, Serve Source staff spend hours pulling together what happened, where, and who is already responding. I built an agent that does that first pass: it gathers public reports on an event and lays out its findings on one page for a person to review before anything is published.</p>
+      <p>I use the same approach in my own content work. AI drafts captions, sorts footage, builds graphics and keeps a posting calendar moving. A person still decides what the story is.</p>
+    </div>
+    <img src="media/agent.jpg" alt="Research findings page produced by the disaster research agent">
+  </div>
+</div></section>
+
+<section style="background:var(--sheet)"><div class="wrap">
+  <div class="head"><h2>How I work</h2><p></p></div>
+  <div class="how">
+    <div><h3>Start with a person</h3><p>The Serve Source reels work because they open on a face and a sentence. I look for the person and the moment first and build the post around them.</p></div>
+    <div><h3>One look per brand</h3><p>Fonts, colors, caption style and framing get decided once, then repeated, so the feed looks like one company made it.</p></div>
+    <div><h3>Fast, then revised</h3><p>I get a first cut in front of you quickly and expect to revise it. The Unify film took over a hundred versions. Most reels take a handful.</p></div>
+  </div>
+</div></section>
+
+<section class="bay close"><div class="wrap">
+  <h2>Restoration work is before and after. That's a story already.</h2>
+  <p>A flooded kitchen, a crew that shows up, a family back in their home. I'd like to help Cornerstone tell those stories well and often.</p>
+  <p class="mono" style="margin-top:2rem">Morgan Elder · Austin, Texas · 818 210 1118 · <span style="text-transform:none">melder6767@gmail.com</span></p>
+</div></section>
+
+<script>
+document.querySelectorAll('button.clip').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('video.clip').forEach(function(v){v.pause()});
+    var v=document.createElement('video');
+    v.className=b.className;v.src=b.dataset.src;v.poster=b.querySelector('img').src;
+    v.controls=true;v.playsInline=true;v.autoplay=true;
+    b.replaceWith(v);v.play().catch(function(){});
+  });
+});
+</script>
+</body>
+</html>
