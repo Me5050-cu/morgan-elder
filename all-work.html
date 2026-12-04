@@ -142,7 +142,20 @@ h3.label{color:var(--rec)}
 .count{display:flex;gap:1.3rem 1.5rem;flex-wrap:wrap;margin-top:1.6rem}
 .count div{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .count b{display:block;font-family:var(--display);font-stretch:118%;font-weight:850;font-size:2rem;letter-spacing:-.01em;color:var(--ink);line-height:1}
+.said{display:grid;grid-template-columns:15rem 1fr;gap:2.8rem;align-items:start}
+.said>*{min-width:0}
+.said figure{margin:0}
+.said img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--rule)}
+.said figcaption{margin-top:.8rem;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1.15rem}
+.said figcaption span{display:block;margin-top:.25rem;font-family:var(--mono);font-weight:400;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rec)}
+.said blockquote{margin:0}
+.said .pull{font-family:var(--display);font-stretch:118%;font-weight:850;font-size:clamp(1.7rem,3.6vw,2.9rem);line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+.said .pull em{font-style:normal;color:var(--rec)}
+.said .full{margin-top:1.3rem;font-size:1.12rem;max-width:42em}
+.agent + .agent{margin-top:3.2rem;padding-top:2.6rem;border-top:1px solid var(--rule)}
 @media (max-width:860px){
+  .said{grid-template-columns:1fr;gap:1.6rem}
+  .said figure{max-width:11rem}
   .sites.three,.concepts,.prints{grid-template-columns:1fr}
   .ledger li{grid-template-columns:1fr}
 }
@@ -156,8 +169,8 @@ h3.label{color:var(--rec)}
     <h1>Everything I've <em>built</em> so far.</h1>
     <div>
       <p class="lede">I'm a storyteller who works in video, social and web. This page is the full record: every film, website, app and tool I've made for nonprofits, small businesses and my own projects.</p>
-      <div class="count"><div><b>4</b>Films</div><div><b>12</b>Websites</div><div><b>5</b>Apps and games</div><div><b>8</b>Tools and systems</div></div>
-      <nav class="index mono" aria-label="Sections"><a href="#films">Films</a><a href="#web">Websites</a><a href="#apps">Apps and games</a><a href="#ai">AI tools</a></nav>
+      <div class="count"><div><b>4</b>Films</div><div><b>12</b>Websites</div><div><b>5</b>Apps and games</div><div><b>7</b>Systems and tools</div></div>
+      <nav class="index mono" aria-label="Sections"><a href="#films">Films</a><a href="#web">Websites</a><a href="#apps">Apps and games</a><a href="#said">Recommendation</a><a href="#ai">Systems</a></nav>
     </div>
   </div>
 </div></header>
@@ -202,6 +215,17 @@ h3.label{color:var(--rec)}
   </article>
 </div></section>
 
+<section id="said"><div class="wrap">
+  <div class="head"><h2>Recommendation</h2><p>From someone I have built for.</p></div>
+  <div class="said">
+    <figure><img src="media/jake-oswald.jpg" alt="Jake Oswald"><figcaption>Jake Oswald<span>Recommendation</span></figcaption></figure>
+    <blockquote>
+      <p class="pull">"He's good at a lot of things and he's built a lot of great stuff, but his <em>work ethic</em> is what sets him apart."</p>
+      <p class="full">"Morgan Elder is a certified grinder. When you ask Morgan to jump, he says 'yes, sir' and asks how high. He meets expectations every time, and he does it with a great attitude. He has a producer mentality, not a consumer mentality, and he's probably the least entitled student I've ever met. He's tough as nails and not afraid of anything. Whatever you need built, he'll figure it out. He'll also get on the phone to sell, coordinate, market, or build distribution channels. He's a total package bulldog. If you're an entrepreneur trying to get something off the ground, you know it takes a lot of grit and hustle, and Morgan Elder is your guy."</p>
+    </blockquote>
+  </div>
+</div></section>
+
 <section id="web" style="background:var(--sheet)"><div class="wrap">
   <div class="head"><h2>Websites</h2><p>Sites I designed and built. A website is the same job as a film: decide what one thing a visitor should understand, then cut everything that gets in the way.</p></div>
   <div class="sites">
@@ -241,23 +265,28 @@ h3.label{color:var(--rec)}
 </div></section>
 
 <section id="ai"><div class="wrap">
-  <div class="head"><h2>AI tools and research</h2><p>Where AI earns its keep is the slow work behind the story.</p></div>
+  <div class="head"><h2>Systems I built</h2><p>Working tools that teams use after I hand them over.</p></div>
   <div class="agent">
     <div>
       <h3 class="label">Serve Source Disaster Research Agent</h3>
       <p>When a disaster hits, Serve Source staff spend hours pulling together what happened, where, and who is already responding. I built an agent that does that first pass: it gathers public reports on an event and lays out its findings on one page for a person to review before anything is published.</p>
-      <p>I use the same approach in my own content work. AI drafts captions, sorts footage, builds graphics and keeps a posting calendar moving. A person still decides what the story is.</p>
     </div>
     <img src="media/agent.jpg" alt="Research findings page produced by the disaster research agent">
   </div>
+  <div class="agent">
+    <img src="media/tk-studio.jpg" alt="Tektones Studio product sheet screen">
+    <div>
+      <h3 class="label">Tektones Studio and Home Base</h3>
+      <p>Tektones needed a steady supply of posts and reels without someone living in an editing app. I built Studio: the team picks a set, and it writes the captions and renders an animated, on-brand reel of 15, 30 or 45 seconds right in the browser. It only uses the facts, photos and verse on each product sheet.</p>
+      <p>Home Base puts Studio inside one site with a content calendar, an idea board and an asset library. It is packaged as a kit Tektones sets up on its own accounts, so the company owns all of it.</p>
+    </div>
+  </div>
   <ul class="ledger">
     <li><b>Tektones launch system</b><span>I lead a team of four on the Nativity set launch. I built the plan, the lead tracker, the call sheets and the content calendar the team works from.</span></li>
-    <li><b>Tektones Studio</b><span>A tool the Tektones team uses to turn a product and a line of copy into on-brand Instagram posts and animated reels.</span></li>
     <li><b>Publishing pipeline</b><span>A content pipeline for an insurance education startup. One agent does each step, a different one checks it, and nothing goes live until the founder approves.</span></li>
     <li><b>Competitor research</b><span>A feature-by-feature audit of seven competing products for an insurance software startup, with every claim checked against the live product.</span></li>
     <li><b>Local lead research</b><span>Call lists of local businesses across Georgetown, Williamson County, Round Rock, Pflugerville and Austin, each with what is wrong with their current site.</span></li>
     <li><b>Church outreach sheets</b><span>Lead sheets and a call sheet for the Tektones Nativity launch, built for a team calling Austin-area churches.</span></li>
-    <li><b>Social content</b><span>Instagram reel series for Serve Source (seven for Giving Tuesday) and Tektones (product, story and Black Friday reels), each with one fixed look per brand.</span></li>
   </ul>
 </div></section>
 
