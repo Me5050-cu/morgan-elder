@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Films, websites, apps and tools by Morgan Elder.">
+<meta property="og:title" content="Morgan Elder: Complete Work">
+<meta property="og:image" content="media/unify.jpg">
+<title>Morgan Elder: Complete Work</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an editor's contact sheet. Slate-paper ground, wide black grotesque
+   headings, every piece labelled like a clip in a bin (client, format, runtime). */
+:root{
+  color-scheme: light;
+  --paper:#e6eaed;      /* cool slate paper */
+  --sheet:#f4f6f7;      /* lighter panel */
+  --ink:#0f1820;        /* blue-black */
+  --soft:#4a5661;       /* secondary text */
+  --rule:#b9c2c9;
+  --rec:#e2371c;        /* record-light red */
+  --bay:#0f1820;        /* dark band for film */
+  --bay-fg:#e6eaed;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.55;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-stretch:118%;font-weight:850;line-height:.98;letter-spacing:-.015em;margin:0;text-wrap:balance}
+p{margin:0}
+.hero>*,.film>*,.client>*,.agent>*,.site>*,.how>*{min-width:0}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rec);outline-offset:3px}
+
+/* top */
+.top{padding-block:1.4rem 0}
+.bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:.7rem}
+.bar .rec::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--rec);margin-right:.5em}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:2.5rem;align-items:end;padding-block:3.2rem 3rem}
+.hero h1{font-size:clamp(2.7rem,7.4vw,6.2rem)}
+.hero h1 em{font-style:normal;color:var(--rec)}
+.hero .lede{font-size:1.2rem;max-width:34em;color:var(--ink)}
+.hero .lede + .lede{margin-top:.9rem;color:var(--soft);font-size:1.05rem}
+.index{display:flex;gap:.5rem 1.4rem;flex-wrap:wrap;margin-top:1.6rem}
+.index a{text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:.1rem}
+.index a:hover{color:var(--rec);border-color:var(--rec)}
+
+/* sections */
+section{padding-block:3.6rem}
+.head{display:grid;grid-template-columns:auto 1fr;gap:.4rem 2rem;align-items:baseline;border-top:2px solid var(--ink);padding-top:.9rem;margin-bottom:2rem}
+.head h2{font-size:clamp(1.9rem,4.2vw,3.2rem)}
+.head p{color:var(--soft);max-width:40em;justify-self:end}
+.bay{background:var(--bay);color:var(--bay-fg)}
+.bay .head{border-color:var(--bay-fg)}
+.bay .head p,.bay .note{color:#a9b5be}
+
+/* clip = one piece of work */
+.clip{position:relative;background:#000;overflow:hidden;display:block;width:100%;max-width:100%;border:0;padding:0;cursor:pointer}
+.clip.wide{aspect-ratio:16/9}
+.clip.tall{aspect-ratio:9/16}
+.clip img,.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.clip .play{position:absolute;left:.8rem;bottom:.8rem;display:flex;align-items:center;gap:.55rem;background:var(--rec);color:#fff;padding:.5rem .8rem .5rem .7rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;transition:transform .15s}
+.clip .play::before{content:"";border-left:.7em solid #fff;border-block:.42em solid transparent}
+.clip:hover .play{transform:translateY(-2px)}
+video.clip{cursor:default;object-fit:contain;height:auto;position:static}
+
+.film{display:grid;grid-template-columns:1.6fr 1fr;gap:2rem;align-items:start;padding-block:1.6rem;border-top:1px solid #33414c}
+.film:first-of-type{border-top:0;padding-top:0}
+.film h3{font-size:clamp(1.5rem,2.6vw,2.1rem);margin:0 0 .8rem}
+h3.label{color:var(--rec)}
+.bay h3.label{color:#ff7a62}
+.site h3.label{font-size:1.4rem}
+.agent h3.label{font-size:1.6rem}
+.film .what{font-size:1.05rem}
+.tags{list-style:none;padding:0;margin:1.1rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem}
+.tags li{border:1px solid currentColor;padding:.18rem .5rem;opacity:.8}
+.meta{display:flex;gap:1rem;flex-wrap:wrap;color:var(--rec)}
+.bay .meta{color:#ff7a62}
+
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.strip.six{grid-template-columns:repeat(6,1fr)}
+.strip figure{margin:0;min-width:0}
+.strip figcaption{margin-top:.55rem;font-family:var(--display);font-stretch:105%;font-weight:650;font-size:.95rem;line-height:1.2}
+.strip figcaption span{display:block;font-family:var(--mono);font-weight:400;font-size:.68rem;letter-spacing:.08em;color:var(--soft);margin-top:.2rem}
+.client{display:grid;grid-template-columns:1fr 2.4fr;gap:2rem;margin-bottom:1.6rem;align-items:end}
+.client h3{font-size:1.7rem}
+.client p{color:var(--soft);max-width:38em}
+.block + .block{margin-top:3.4rem}
+
+.sites{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+.site{margin:0;min-width:0}
+.site img{display:block;width:100%;border:1px solid var(--rule);background:var(--sheet)}
+.site.big{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.site figcaption{margin-top:.7rem}
+.site h3{font-size:1.25rem;margin-bottom:.35rem}
+.site p{color:var(--soft);font-size:1rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+
+.agent{display:grid;grid-template-columns:1fr 1.15fr;gap:2.4rem;align-items:start}
+.agent img{display:block;width:100%;border:1px solid var(--rule)}
+.agent h3{font-size:1.5rem;margin-bottom:.7rem}
+.agent p + p{margin-top:.8rem}
+
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.how h3{font-size:1.2rem;margin-bottom:.5rem}
+.how p{color:var(--soft)}
+.close{padding-block:3.5rem 4.5rem}
+.close h2{font-size:clamp(2rem,5vw,3.8rem);max-width:16em}
+.close p{margin-top:1.2rem;max-width:36em;font-size:1.15rem}
+
+@media (max-width:860px){
+  .hero,.film,.client,.agent,.site.big,.head{grid-template-columns:1fr}
+  .head p{justify-self:start}
+  .strip,.strip.six{grid-template-columns:repeat(2,1fr)}
+  .sites,.how{grid-template-columns:1fr}
+  .hero{padding-block:2.2rem 2rem;gap:1.4rem}
+  section{padding-block:2.6rem}
+}
+@media (prefers-reduced-motion:reduce){.clip .play{transition:none}}
+</style>
+<style>
+.sites.three{grid-template-columns:repeat(3,1fr)}
+.site a.shot{display:block;position:relative}
+.site a.shot:hover img{border-color:var(--ink)}
+.site .live{display:inline-block;margin-top:.45rem;color:var(--rec);text-decoration:none;border-bottom:1px solid currentColor}
+.sub{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1.35rem;margin:3rem 0 1.2rem;padding-top:.8rem;border-top:1px solid var(--rule)}
+.concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem 1.6rem}
+.concept{min-width:0}
+.concept>*{min-width:0}
+.concept img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid #33414c;background:#000;margin-bottom:.9rem}
+.concept h3{font-size:1.3rem;margin-bottom:.5rem}
+.concept p{font-size:1rem}
+.ledger{list-style:none;margin:2.6rem 0 0;padding:0;border-top:2px solid var(--ink)}
+.ledger li{display:grid;grid-template-columns:15rem 1fr;gap:.3rem 2rem;padding:.95rem 0;border-bottom:1px solid var(--rule)}
+.ledger b{font-family:var(--display);font-stretch:108%;font-weight:750}
+.ledger span{color:var(--soft)}
+.prints{display:grid;grid-template-columns:.7fr 1.2fr 1.2fr;gap:1.6rem;align-items:start}
+.count{display:flex;gap:1.3rem 1.5rem;flex-wrap:wrap;margin-top:1.6rem}
+.count div{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.count b{display:block;font-family:var(--display);font-stretch:118%;font-weight:850;font-size:2rem;letter-spacing:-.01em;color:var(--ink);line-height:1}
+@media (max-width:860px){
+  .sites.three,.concepts,.prints{grid-template-columns:1fr}
+  .ledger li{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div class="bar mono"><span class="rec">Morgan Elder</span><span>Complete work, 2026</span><span>818 210 1118 · <span style="text-transform:none">melder6767@gmail.com</span></span></div>
+  <div class="hero">
+    <h1>Everything I've <em>built</em> so far.</h1>
+    <div>
+      <p class="lede">I'm a storyteller who works in video, social and web. This page is the full record: every film, website, app and tool I've made for nonprofits, small businesses and my own projects.</p>
+      <div class="count"><div><b>4</b>Films</div><div><b>12</b>Websites</div><div><b>5</b>Apps and games</div><div><b>8</b>Tools and systems</div></div>
+      <nav class="index mono" aria-label="Sections"><a href="#films">Films</a><a href="#web">Websites</a><a href="#apps">Apps and games</a><a href="#ai">AI tools</a></nav>
+    </div>
+  </div>
+</div></header>
+
+<section class="bay" id="films"><div class="wrap">
+  <div class="head"><h2>Films</h2><p>Pitch films, a brand film and product stories. The job is the same each time: take something complicated and make a stranger care in under three minutes.</p></div>
+
+  <article class="film">
+    <video class="clip wide" src="media/unify.mp4" poster="media/unify.jpg" controls playsinline preload="none" aria-label="Unify pitch film"></video>
+    <div>
+      <h3 class="label">Unify Pitch Film</h3>
+      <p class="what">Unify builds custom software for nonprofits. For a judged pitch at the Gloo Hackathon, I wrote the script, built the motion graphics and the product demo, and cut the film. It went through more than a hundred versions before the final.</p>
+      <ul class="tags mono"><li>Script</li><li>Edit</li><li>Motion design</li><li>Sound mix</li></ul>
+    </div>
+  </article>
+
+  <article class="film">
+    <video class="clip wide" src="media/fosterly.mp4" poster="media/fosterly.jpg" controls playsinline preload="none" aria-label="Fosterly demo film"></video>
+    <div>
+      <h3 class="label">Fosterly Product Story</h3>
+      <p class="what">Fosterly is an app concept for young people aging out of foster care. The film leads with the problem and one hard number, then walks through the app screen by screen on a single phone, with nothing else on screen to compete with it.</p>
+      <ul class="tags mono"><li>Concept</li><li>App design</li><li>Animation</li><li>Edit</li></ul>
+    </div>
+  </article>
+
+  <article class="film">
+    <video class="clip wide" src="media/hmg.mp4" poster="media/hmg.jpg" controls playsinline preload="none" aria-label="Hope Media Group brand film"></video>
+    <div>
+      <h3 class="label">Hope Media Group Brand Film</h3>
+      <p class="what">"The Signal," a brand film for a media ministry, tracing one message from an old radio dial to a phone screen. I adapted the script, recorded the voiceover, sourced the footage and built the graphics in their brand colors.</p>
+      <ul class="tags mono"><li>Script adaptation</li><li>Voiceover</li><li>Edit</li><li>Brand graphics</li></ul>
+    </div>
+  </article>
+
+  <article class="film">
+    <video class="clip wide" src="media/mae.mp4" poster="media/mae.jpg" controls playsinline preload="none" aria-label="MAE site walkthrough"></video>
+    <div>
+      <h3 class="label">MAE. Site Walkthrough</h3>
+      <p class="what">MAE. is a modest athletic apparel brand getting ready for its first drop. I recorded a guided tour of the store, timed to the founder's pitch script, so the screen shows each page at the moment she talks about it.</p>
+      <ul class="tags mono"><li>Screen capture</li><li>Pitch timing</li><li>Edit</li></ul>
+    </div>
+  </article>
+</div></section>
+
+<section id="web" style="background:var(--sheet)"><div class="wrap">
+  <div class="head"><h2>Websites</h2><p>Sites I designed and built. A website is the same job as a film: decide what one thing a visitor should understand, then cut everything that gets in the way.</p></div>
+  <div class="sites">
+    <figure class="site big">
+      <div class="pair"><img src="media/web-ss.jpg" alt="Serve Source home page redesign"><img src="media/web-ss-disaster.jpg" alt="Serve Source disaster detail page redesign"></div>
+      <figcaption><h3 class="label">Serve Source Website Refresh</h3>
+        <p>Serve Source's platform works. It just looked dated. I restyled six pages in their own navy and orange, kept every feature and every word of copy where it was, and handed over a before-and-after booklet the owner could flip through.</p></figcaption>
+    </figure>
+    <figure class="site"><img src="media/web-eden.jpg" alt="Eden Earth online store home page"><figcaption><h3 class="label">Eden Earth Live Store</h3><p>A custom Shopify theme for a faith-rooted jewelry, fragrance and home goods shop. Built so the owner can change products and pages without calling me.</p><a class="live mono" href="https://edenearth.shop">edenearth.shop</a></figcaption></figure>
+    <figure class="site"><a class="shot" href="https://me5050-cu.github.io/naru-empowerment/"><img src="media/web-naru.jpg" alt="NaRu Empowerment coaching site"></a><figcaption><h3 class="label">NaRu Empowerment</h3><p>A five-page site for a life coaching group, written around one idea: small shifts, big transformation.</p><a class="live mono" href="https://me5050-cu.github.io/naru-empowerment/">View site</a></figcaption></figure>
+  </div>
+
+  <h3 class="sub">Redesign concepts for local businesses</h3>
+  <p style="color:var(--soft);max-width:44em;margin-bottom:1.6rem">I run a small web business in Central Texas. For each prospect I research the current site, write up what is costing them calls, and build a working redesign they can click through before they spend anything.</p>
+  <div class="sites three">
+    <figure class="site"><a class="shot" href="https://me5050-cu.github.io/finch-design-group-redesign/"><img src="media/web-finch.jpg" alt="Finch Design Group site"></a><figcaption><h3>Finch Design Group</h3><p>Landscape design and build, Georgetown.</p><a class="live mono" href="https://me5050-cu.github.io/finch-design-group-redesign/">View site</a></figcaption></figure>
+    <figure class="site"><a class="shot" href="https://me5050-cu.github.io/kings-pest-control-redesign/"><img src="media/web-kings.jpg" alt="King's Pest Control site"></a><figcaption><h3>King's Pest Control</h3><p>A Georgetown exterminator in business since 1982.</p><a class="live mono" href="https://me5050-cu.github.io/kings-pest-control-redesign/">View site</a></figcaption></figure>
+    <figure class="site"><a class="shot" href="https://me5050-cu.github.io/jg-outdoor-services-redesign/"><img src="media/web-jg.jpg" alt="J&amp;G Outdoor Services site"></a><figcaption><h3>J&amp;G Outdoor Services</h3><p>Commercial lawn care and grounds maintenance.</p><a class="live mono" href="https://me5050-cu.github.io/jg-outdoor-services-redesign/">View site</a></figcaption></figure>
+    <figure class="site"><a class="shot" href="https://me5050-cu.github.io/rumors-salon-redesign/"><img src="media/web-rumors.jpg" alt="Rumors Salon site"></a><figcaption><h3>Rumors Salon &amp; Boutique</h3><p>Hair and nail salon, Georgetown.</p><a class="live mono" href="https://me5050-cu.github.io/rumors-salon-redesign/">View site</a></figcaption></figure>
+    <figure class="site"><a class="shot" href="https://me5050-cu.github.io/oolala-eden-earth-redesign/"><img src="media/web-oolala.jpg" alt="OoLaLa Unique Gifts site"></a><figcaption><h3>OoLaLa Unique Gifts</h3><p>A boutique on the Georgetown Square.</p><a class="live mono" href="https://me5050-cu.github.io/oolala-eden-earth-redesign/">View site</a></figcaption></figure>
+    <figure class="site"><a class="shot" href="https://me5050-cu.github.io/startech-pc-redesign/"><img src="media/web-startech.jpg" alt="StarTech PC site"></a><figcaption><h3>StarTech PC</h3><p>Phone and computer repair on Burnet Road, Austin.</p><a class="live mono" href="https://me5050-cu.github.io/startech-pc-redesign/">View site</a></figcaption></figure>
+    <figure class="site"><a class="shot" href="https://me5050-cu.github.io/lariv-redesign/"><img src="media/web-lariv.jpg" alt="La Riv Kitchen and Bar site"></a><figcaption><h3>La Riv Kitchen &amp; Bar</h3><p>Four complete design directions for an Italian restaurant with two locations.</p><a class="live mono" href="https://me5050-cu.github.io/lariv-redesign/">View site</a></figcaption></figure>
+    <figure class="site"><a class="shot" href="https://me5050-cu.github.io/novita-redesign/"><img src="media/web-novita.jpg" alt="Novita site"></a><figcaption><h3>Novitá</h3><p>A regenerative health practice serving Georgetown and Austin.</p><a class="live mono" href="https://me5050-cu.github.io/novita-redesign/">View site</a></figcaption></figure>
+    <figure class="site"><img src="media/web-aggie.jpg" alt="Clean Aggie Crew site"><figcaption><h3>Clean Aggie Crew</h3><p>A home cleaning service, with a quote request up top.</p></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="bay" id="apps"><div class="wrap">
+  <div class="head"><h2>Apps and games</h2><p>Product ideas I took far enough to click through, pitch or play.</p></div>
+  <div class="concepts">
+    <article class="concept"><img src="media/fosterly.jpg" alt="The Fosterly app on a phone"><div><h3 class="label">Fosterly</h3><p>An app for young people aging out of foster care. I designed the brand, built the clickable app, the pitch deck and the demo film above.</p></div></article>
+    <article class="concept"><img src="media/app-intercede.jpg" alt="Intercede app opening screen"><div><h3 class="label">Intercede</h3><p>Pairs someone in a hard season with a prayer partner who is in the same place and a guide who has come through it. Includes a 3D globe for praying over any nation. Built mobile-first, with a pitch deck.</p></div></article>
+    <article class="concept"><img src="media/app-word.jpg" alt="Within the Word pitch slide"><div><h3 class="label">Within the Word</h3><p>A Bible reader where you tap a word and watch the scene. I drew every app screen and pitch slide in code, so there was no stock art to license.</p></div></article>
+    <article class="concept"><img src="media/game-relics.jpg" alt="Relics of Outremer gameplay"><div><h3 class="label">Relics of Outremer</h3><p>An original two-player side-scrolling brawler set in the Third Crusade. A personal project: character rigs, painted backgrounds and the game engine, all running in a browser.</p></div></article>
+    <article class="concept"><img src="media/web-lawn.jpg" alt="Greenline scroll film page"><div><h3 class="label">Greenline Scroll Film</h3><p>A format test: one short clip cut into 96 frames that play at the speed of your scroll, the way a product page from a big brand moves.</p></div></article>
+  </div>
+</div></section>
+
+<section id="ai"><div class="wrap">
+  <div class="head"><h2>AI tools and research</h2><p>Where AI earns its keep is the slow work behind the story.</p></div>
+  <div class="agent">
+    <div>
+      <h3 class="label">Serve Source Disaster Research Agent</h3>
+      <p>When a disaster hits, Serve Source staff spend hours pulling together what happened, where, and who is already responding. I built an agent that does that first pass: it gathers public reports on an event and lays out its findings on one page for a person to review before anything is published.</p>
+      <p>I use the same approach in my own content work. AI drafts captions, sorts footage, builds graphics and keeps a posting calendar moving. A person still decides what the story is.</p>
+    </div>
+    <img src="media/agent.jpg" alt="Research findings page produced by the disaster research agent">
+  </div>
+  <ul class="ledger">
+    <li><b>Tektones launch system</b><span>I lead a team of four on the Nativity set launch. I built the plan, the lead tracker, the call sheets and the content calendar the team works from.</span></li>
+    <li><b>Tektones Studio</b><span>A tool the Tektones team uses to turn a product and a line of copy into on-brand Instagram posts and animated reels.</span></li>
+    <li><b>Publishing pipeline</b><span>A content pipeline for an insurance education startup. One agent does each step, a different one checks it, and nothing goes live until the founder approves.</span></li>
+    <li><b>Competitor research</b><span>A feature-by-feature audit of seven competing products for an insurance software startup, with every claim checked against the live product.</span></li>
+    <li><b>Local lead research</b><span>Call lists of local businesses across Georgetown, Williamson County, Round Rock, Pflugerville and Austin, each with what is wrong with their current site.</span></li>
+    <li><b>Church outreach sheets</b><span>Lead sheets and a call sheet for the Tektones Nativity launch, built for a team calling Austin-area churches.</span></li>
+    <li><b>Social content</b><span>Instagram reel series for Serve Source (seven for Giving Tuesday) and Tektones (product, story and Black Friday reels), each with one fixed look per brand.</span></li>
+  </ul>
+</div></section>
+
+<section class="bay close"><div class="wrap">
+  <h2>Morgan Elder</h2>
+  <p class="mono" style="margin-top:2rem">Morgan Elder · Austin, Texas · 818 210 1118 · <span style="text-transform:none">melder6767@gmail.com</span></p>
+</div></section>
+
+<script>
+document.querySelectorAll('video').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('video').forEach(function(o){if(o!==v)o.pause()})})});
+</script>
+</body>
+</html>
